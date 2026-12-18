@@ -121,7 +121,10 @@ func main() {
   - [Названия factory-функций](./docs/development/application/code-writing/factory_function_naming.md)
   - [Инъекция зависимостей](./docs/development/application/code-writing/dependency_injection_rules.md)
   - [Жизненный цикл сервис-компонента](./docs/development/application/code-writing/service_component_lifecycle.md)
-- Процессинг: событийная модель, иерархия «процессинг флоу → задачи → операции», брокер NATS и статусная модель событий в PostgreSQL — см. [Обработка сообщений и бизнес-логика](./docs/development/application/processing/index.md) (новое расположение документации приложения: `docs/development/application/`).
+- Процессинг: событийная модель, иерархия «процессинг флоу → задачи → операции», брокер NATS и статусная модель событий в PostgreSQL — см. [Обработка сообщений и бизнес-логика](./docs/development/application/processing/index.md) (новое расположение документации приложения: `docs/development/application/`):
+  - [Процессинг флоу](./docs/development/application/processing/flows.md)
+  - [Задачи процессинга](./docs/development/application/processing/tasks.md)
+  - [Операции процессинга](./docs/development/application/processing/operations.md)
 
 ## Ошибки
 
