@@ -29,7 +29,7 @@ tags: [processing, events, nats, postgresql, architecture]
 
 - [Процессинг флоу](./flows.md) — сквозной сценарий обработки события: цель, границы процесса, состав задач и критерии завершения.
 - [Задачи процессинга](./tasks.md) — функциональные этапы внутри флоу, объединяющие согласованную единицу работы.
-- [Операции процессинга](./operations.md) — минимальные действия внутри задачи (`schedule`, `prepare`, `execute`, `commit`, `rollback`).
+- [Операции процессинга](./operations.md) — минимальные действия внутри задачи (`operation_new`, `operation_prepare`, `operation_execute`, `operation_commit`, `operation_schedule`, `operation_done`, `operation_rollback`, `operation_retry`, `operation_failed`, `operation_rejected`).
 
 Один флоу включает одну или несколько задач, каждая задача состоит из одной или нескольких операций. Организация пакетов и сервис-компонентов в Go-коде отражает ту же иерархию, что и документация.
 
@@ -64,15 +64,25 @@ tags: [processing, events, nats, postgresql, architecture]
 
 Процессинг флоу
 ├── Задача 1
-│   ├── schedule  — постановка события в очередь NATS
-│   ├── prepare   — чтение статуса из PostgreSQL и подготовка данных
-│   ├── execute   — обработка события и связанных сущностей
-│   ├── commit    — фиксация результата и статуса в PostgreSQL
-│   └── rollback  — откат изменений при ошибке
+│   ├── operation_schedule  — планирование и постановка операции в очередь NATS
+│   ├── operation_new       — регистрация операции в статусной модели
+│   ├── operation_prepare   — чтение статуса из PostgreSQL и подготовка данных
+│   ├── operation_execute   — обработка события и связанных сущностей
+│   ├── operation_commit    — фиксация результата и статуса в PostgreSQL
+│   ├── operation_done      — завершение операций задачи
+│   ├── operation_retry     — повторная попытка после временного сбоя
+│   ├── operation_rollback  — откат изменений при ошибке
+│   ├── operation_failed    — фиксация неуспешного завершения
+│   └── operation_rejected  — отклонение операции без выполнения
 └── Задача 2
-    ├── schedule
-    ├── prepare
-    ├── execute
-    ├── commit
-    └── rollback
+    ├── operation_schedule
+    ├── operation_new
+    ├── operation_prepare
+    ├── operation_execute
+    ├── operation_commit
+    ├── operation_done
+    ├── operation_retry
+    ├── operation_rollback
+    ├── operation_failed
+    └── operation_rejected
 ```
