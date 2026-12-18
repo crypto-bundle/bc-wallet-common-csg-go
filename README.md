@@ -51,7 +51,7 @@
   - [Транзакции](pkg/csg/docs/app-development/postgresql/transactions.md)
   - [Data Layer](pkg/csg/docs/app-development/postgresql/data_layer.md)
 - [NATS](pkg/csg/docs/app-development/nats/index.md)
-- [Processing](pkg/csg/docs/app-development/processing/index.md)
+- [Processing](pkg/csg/docs/development/application/processing/index.md)
 
 ## Процессы (`processes/`)
 - [Периметры ответственности](pkg/csg/docs/processes/perimeter_rules.md)
