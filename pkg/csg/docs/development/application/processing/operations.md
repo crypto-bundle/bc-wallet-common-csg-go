@@ -29,6 +29,12 @@ tags: [processing, operations, lifecycle]
 4. `commit` — фиксация результатов обработки.
 5. `rollback` — откат изменений при сбое.
 
+```text
+schedule ──► prepare ──► execute ──► commit
+                             │
+                             └── при ошибке ──► rollback
+```
+
 ### schedule
 
 Операция постановки задачи или события в очередь на последующую асинхронную обработку через NATS.
