@@ -125,7 +125,8 @@ func main() {
   - [Процессинг флоу](./docs/development/application/processing/flows.md)
   - [Задачи процессинга](./docs/development/application/processing/tasks.md)
   - [Операции процессинга](./docs/development/application/processing/operations.md)
-  - [Listener и Handler в процессинге](./docs/development/application/processing/listeners_and_handlers.md)
+  - [Listener в процессинге](./docs/development/application/processing/listener.md)
+  - [Handler в процессинге](./docs/development/application/processing/handler.md)
 
 ## Ошибки
 
