@@ -64,10 +64,15 @@ tags: [processing, events, nats, postgresql, architecture]
 
 Процессинг флоу
 ├── Задача 1
-│   ├── Операция 1.1
-│   ├── Операция 1.2
-│   └── Операция 1.3
+│   ├── schedule  — постановка события в очередь NATS
+│   ├── prepare   — чтение статуса из PostgreSQL и подготовка данных
+│   ├── execute   — обработка события и связанных сущностей
+│   ├── commit    — фиксация результата и статуса в PostgreSQL
+│   └── rollback  — откат изменений при ошибке
 └── Задача 2
-    ├── Операция 2.1
-    └── Операция 2.2
+    ├── schedule
+    ├── prepare
+    ├── execute
+    ├── commit
+    └── rollback
 ```
