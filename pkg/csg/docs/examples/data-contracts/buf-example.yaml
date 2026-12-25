@@ -1,0 +1,33 @@
+# Пример конфигурации buf для линтинга protobuf-контрактов (buf lint).
+# Размещается в корне репозитория (или модуля контрактов) под именем buf.yaml.
+# Правила линтинга: pkg/csg/docs/development/data-contracts/protobuf/index.md.
+version: v2
+
+modules:
+  # Путь к директории с .proto-файлами относительно расположения buf.yaml.
+  - path: api/proto
+
+lint:
+  # Базовый набор правил Buf (стиль proto3: пакеты, именование, синтаксис).
+  use:
+    - DEFAULT
+  except:
+    # Требует совпадения пути директории и имени пакета;
+    # отключите, если структура репозитория иная.
+    - PACKAGE_DIRECTORY_MATCH
+  ignore:
+    # Сгенерированные или вендорные контракты, не подлежащие линтингу.
+    - third_party
+  # Суффикс нулевого значения enum (см. Правило «конвенции имён сущностей»).
+  enum_zero_value_suffix: _UNSPECIFIED
+  # Имена сервисов заканчиваются на Service (WalletService и т.п.).
+  service_suffix: Service
+  # Запрет пустых запросов/ответов и одинаковых типов пары request/response.
+  rpc_allow_same_request_response: false
+  rpc_allow_google_protobuf_empty_requests: false
+  rpc_allow_google_protobuf_empty_responses: false
+
+breaking:
+  # Проверка обратной совместимости при buf breaking.
+  use:
+    - FILE
