@@ -19,7 +19,7 @@ lint:
     # Сгенерированные или вендорные контракты, не подлежащие линтингу.
     - third_party
   # Суффикс нулевого значения enum (см. Правило «конвенции имён сущностей»).
-  enum_zero_value_suffix: _UNSPECIFIED
+  enum_zero_value_suffix: _PLACEHOLDER
   # Имена сервисов заканчиваются на Service (WalletService и т.п.).
   service_suffix: Service
   # Запрет пустых запросов/ответов и одинаковых типов пары request/response.
