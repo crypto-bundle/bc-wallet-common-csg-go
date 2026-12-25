@@ -65,6 +65,8 @@ protobuf-дата-контракты — это `.proto`-файлы, опред�
   `go install github.com/bufbuild/buf/cmd/buf@latest`.
 - Использование опционально: если в репозитории есть `buf.yaml`/`buf.gen.yaml`,
   генерация и линтинг выполняются только через `buf`.
+- Пример конфигурации для `buf lint`:
+  [buf-example.yaml](../../../examples/data-contracts/buf-example.yaml).
 
 ## Работа с утилитами
 
