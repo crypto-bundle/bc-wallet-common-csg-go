@@ -8,7 +8,7 @@ tags: [data-contracts, protobuf, proto, protoc, protoc-gen-go, protoc-gen-go-grp
 ---
 **Цель**: Регламентировать проектирование и написание protobuf-дата-контрактов (.proto-файлов) и работу с ними в Go
 **Категория правил**: App Development, data contracts, protobuf
-**Краткое содержание:** Минимально необходимый набор утилит (protoc, protoc-gen-go, protoc-gen-go-grpc, buf), генерация `.pb.go` обязательной целью Makefile (`go:generate` — опционально), валидация `.proto`, примеры оформления контрактов, конвенции имён файлов и сущностей
+**Краткое содержание:** Минимально необходимый набор утилит (protoc, protoc-gen-go, protoc-gen-go-grpc, buf), генерация `.pb.go` обязательной целью Makefile (`go:generate` — опционально), валидация `.proto`), примеры оформления контрактов, правила структуры файла, конвенции имён файлов и сущностей
 ---
 
 # Дата-контракты. protobuf-контракты
@@ -124,34 +124,6 @@ package crypto_bundle.wallet.v1;
 
 option go_package = "github.com/crypto-bundle/bc-wallet-common-proto/pkg/wallet/v1;walletv1";
 
-// WalletService — управление кошельками пользователей.
-service WalletService {
-  // GetWallet возвращает кошелёк по идентификатору.
-  rpc GetWallet(GetWalletRequest) returns (GetWalletResponse);
-  // LockWallet блокирует кошелёк для операций.
-  rpc LockWallet(LockWalletRequest) returns (LockWalletResponse);
-}
-
-// GetWalletRequest — запрос кошелька.
-message GetWalletRequest {
-  string id = 1; // уникальный идентификатор кошелька
-}
-
-// GetWalletResponse — ответ с данными кошелька.
-message GetWalletResponse {
-  Wallet wallet = 1; // найденный кошелёк
-}
-
-// LockWalletRequest — запрос блокировки кошелька.
-message LockWalletRequest {
-  string id = 1; // уникальный идентификатор кошелька
-}
-
-// LockWalletResponse — ответ после блокировки кошелька.
-message LockWalletResponse {
-  Wallet wallet = 1; // заблокированный кошелёк
-}
-
 // Wallet — кошелёк пользователя.
 message Wallet {
   string id = 1;        // уникальный идентификатор
@@ -166,6 +138,39 @@ enum WalletStatus {
   WALLET_STATUS_ACTIVE = 1;      // активен
   WALLET_STATUS_LOCKED = 2;      // заблокирован
 }
+
+// WalletIdentity — идентификаторы кошелька.
+message WalletIdentity {
+  string id = 1; // уникальный идентификатор кошелька
+}
+
+// GetWalletRequest — запрос кошелька.
+message GetWalletRequest {
+  WalletIdentity identity = 1; // идентификатор кошелька
+}
+
+// GetWalletResponse — ответ с данными кошелька.
+message GetWalletResponse {
+  Wallet wallet = 1; // найденный кошелёк
+}
+
+// LockWalletRequest — запрос блокировки кошелька.
+message LockWalletRequest {
+  WalletIdentity identity = 1; // идентификатор кошелька
+}
+
+// LockWalletResponse — ответ после блокировки кошелька.
+message LockWalletResponse {
+  Wallet wallet = 1; // заблокированный кошелёк
+}
+
+// WalletService — управление кошельками пользователей.
+service WalletService {
+  // GetWallet возвращает кошелёк по идентификатору.
+  rpc GetWallet(GetWalletRequest) returns (GetWalletResponse);
+  // LockWallet блокирует кошелёк для операций.
+  rpc LockWallet(LockWalletRequest) returns (LockWalletResponse);
+}
 ```
 
 ### Требования к оформлению
@@ -177,6 +182,37 @@ enum WalletStatus {
 - Нулевое значение `enum` — всегда `*_UNSPECIFIED`.
 - Неиспользуемые поля не удаляются, а резервируются через
   `reserved <номера>;` — для обратной совместимости.
+
+## Структура .proto-файла
+
+### Правило 8: Сервисы — в конце файла
+
+Описания `service` размещаются в конце `.proto`-файла. Файл читается
+от данных к операциям: сначала структуры, затем — что с ними можно
+сделать.
+
+### Правило 9: Структуры данных — до сервисов
+
+Все `message` и `enum`, используемые сервисом, описываются до его
+объявления. Порядок внутри группы структур — от базовых сущностей
+к зависимым: сначала доменные сущности и их `enum`, затем `Identity`,
+затем пары `*Request`/`*Response`.
+
+### Правило 10: Идентификаторы сущности — в структуре Identity
+
+Идентификаторы одной сущности группируются в отдельную структуру
+с суффиксом `Identity` (например, `WalletIdentity`) — даже если
+идентификатор один. RPC-методы принимают `Identity`-структуры вместо
+«голых» строковых полей. Это даёт единую точку расширения контракта:
+при появлении составного ключа (например, `id` + `tenant_id`)
+изменение локализуется в одной структуре, сигнатуры RPC не меняются.
+
+```proto
+// WalletIdentity — идентификаторы кошелька.
+message WalletIdentity {
+  string id = 1; // уникальный идентификатор кошелька
+}
+```
 
 ## Конвенции имён файлов
 
