@@ -88,6 +88,11 @@ proto-generate:
 
 Пример директивы `go:generate` (опционально, как удобство):
 
+```go
+//go:generate protoc --proto_path=. --go_out=paths=source_relative:. \
+//  --go-grpc_out=paths=source_relative:. wallet/v1/wallet.proto
+```
+
 ### Правило 6: Валидация контрактов перед коммитом
 
 Перед коммитом изменений `.proto` контракт обязан проходить валидацию:
