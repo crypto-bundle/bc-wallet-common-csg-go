@@ -4,10 +4,8 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"log/slog"
 	"os"
-	"strings"
 
 	"github.com/crypto-bundle/bc-wallet-common-csg-go/pkg/csg"
 )
@@ -24,30 +22,30 @@ func (c *exampleConfig) IsDev() bool   { return true }
 func (c *exampleConfig) IsDebug() bool { return c.debug }
 func (c *exampleConfig) IsLocal() bool { return true }
 
-// exampleErrorFormatter — пример форматтера ошибок для csg.New().
-type exampleErrorFormatter struct{}
+// errorFormatter — адаптер над пакетным errorFormatter pkg/csg
+// (defaultErrorsFmtSvc из errors_formatter.go): пакет не экспортирует
+// само значение форматтера, только функции-обёртки.
+type errorFormatter struct{}
 
-func (f *exampleErrorFormatter) ErrorNoWrap(err error) error { return err }
-func (f *exampleErrorFormatter) ErrNoWrap(err error) error   { return err }
+func (f *errorFormatter) ErrorNoWrap(err error) error { return csg.ErrorNoWrap(err) }
+func (f *errorFormatter) ErrNoWrap(err error) error   { return csg.ErrNoWrap(err) }
 
-func (f *exampleErrorFormatter) ErrorOnly(err error, details ...string) error {
-	return fmt.Errorf("%w: %s", err, strings.Join(details, ": "))
+func (f *errorFormatter) ErrorOnly(err error, details ...string) error {
+	return csg.ErrorOnly(err, details...)
 }
 
-func (f *exampleErrorFormatter) Error(err error, details ...string) error {
-	return f.ErrorOnly(err, details...)
+func (f *errorFormatter) Error(err error, details ...string) error {
+	return csg.Error(err, details...)
 }
 
-func (f *exampleErrorFormatter) Errorf(err error, format string, args ...interface{}) error {
-	return fmt.Errorf("%w: %s", err, fmt.Sprintf(format, args...))
+func (f *errorFormatter) Errorf(err error, format string, args ...interface{}) error {
+	return csg.Errorf(err, format, args...)
 }
 
-func (f *exampleErrorFormatter) NewError(details ...string) error {
-	return fmt.Errorf("%s", strings.Join(details, ": "))
-}
+func (f *errorFormatter) NewError(details ...string) error { return csg.NewError(details...) }
 
-func (f *exampleErrorFormatter) NewErrorf(format string, args ...interface{}) error {
-	return fmt.Errorf(format, args...)
+func (f *errorFormatter) NewErrorf(format string, args ...interface{}) error {
+	return csg.NewErrorf(format, args...)
 }
 
 func main() {
@@ -57,7 +55,7 @@ func main() {
 
 	svc := csg.New(
 		&exampleConfig{},
-		&exampleErrorFormatter{},
+		&errorFormatter{},
 		logger,
 	)
 
