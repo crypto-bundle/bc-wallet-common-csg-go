@@ -18,7 +18,8 @@ lint:
   ignore:
     # Сгенерированные или вендорные контракты, не подлежащие линтингу.
     - third_party
-  # Суффикс нулевого значения enum (см. Правило «конвенции имён сущностей»).
+  # Суффикс нулевого значения enum: *_PLACEHOLDER (см. конвенции
+  # имён сущностей в документе правил protobuf-контрактов).
   enum_zero_value_suffix: _PLACEHOLDER
   # Имена сервисов заканчиваются на Service (WalletService и т.п.).
   service_suffix: Service

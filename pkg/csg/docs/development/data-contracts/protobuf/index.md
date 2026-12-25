@@ -136,7 +136,7 @@ message Wallet {
 
 // WalletStatus — статус кошелька.
 enum WalletStatus {
-  WALLET_STATUS_UNSPECIFIED = 0; // статус не задан
+  WALLET_STATUS_PLACEHOLDER = 0; // значение-заглушка, статус не задан
   WALLET_STATUS_ACTIVE = 1;      // активен
   WALLET_STATUS_LOCKED = 2;      // заблокирован
 }
@@ -181,7 +181,9 @@ service WalletService {
   на русском языке, начинающийся с имени сущности.
 - Каждое поле `message` сопровождается коротким комментарием смысла
   (единицы измерения, формат — для строк и чисел).
-- Нулевое значение `enum` — всегда `*_UNSPECIFIED`.
+- Нулевое значение `enum` — всегда `*_PLACEHOLDER`
+  (значение-заглушка; соответствует `enum_zero_value_suffix` в примере
+  [buf-example.yaml](../../../examples/data-contracts/buf-example.yaml)).
 - Неиспользуемые поля не удаляются, а резервируются через
   `reserved <номера>;` — для обратной совместимости.
 
